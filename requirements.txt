@@ -1,0 +1,10 @@
+ddgs
+requests
+icalendar
+recurring-ical-events
+pillow
+pypdf
+python-docx
+ebooklib
+beautifulsoup4
+pyttsx3

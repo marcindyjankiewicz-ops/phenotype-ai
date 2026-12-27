@@ -1,0 +1,18 @@
+# Google Calendar API secrets - NEVER COMMIT THESE
+credentials.json
+token.json
+*.json
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Local databases / medical test files / images
+*.db
+*.sqlite3
+data/
+private_notes/
+history/
+knowledge/
