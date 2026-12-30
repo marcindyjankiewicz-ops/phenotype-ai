@@ -189,6 +189,9 @@ class FenotypApp:
             self.btn_referrals.pack(side=tk.RIGHT, padx=3)
 
         self.top_rows = [row1, row2]
+        if self.app_mode == "admin":
+            self.rb_gemini.configure(state=tk.DISABLED)
+            self.chk_web.configure(state=tk.DISABLED)
         chat_frame = tk.Frame(self.main_area)
         chat_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 8))
         self.chat_display = tk.Text(chat_frame, wrap=tk.WORD, font=("Segoe UI", 10), padx=12, pady=12, relief=tk.FLAT, highlightthickness=1, state=tk.DISABLED)
