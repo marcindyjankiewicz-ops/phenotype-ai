@@ -37,7 +37,7 @@ The shared Python core (`ui_app.py`, `ai_clients.py`, `documents.py`, `integrati
 * **In-App Settings (`⚙️` / BYOK):** Every user can configure their own display title (e.g. *Dr Smith*, *Miss Anna*), personal Google Calendar `.ics` link, and optional Bring-Your-Own-Key (BYOK) cloud API endpoint directly through the graphical Settings dialog (`settings.json` stays local).
 * NHS e-RS Referral & UBRN Tracker (referral_tracker.py): Tracks GP referrals, 12-digit Unique Booking Reference Numbers (UBRN), overdue escalations, and generates formal GP Surgery inquiry templates locally (referrals.json).
 * Strict Offline-Only Guardrail: External cloud APIs and web search are disabled by default in Admin mode so sensitive operational records never leave the clinic workstation.
-
+* Local Administrative AI Assistant (Offline LLM): Uses local models (Ollama) strictly for non-clinical administrative tasks—such as translating complex hospital letters into plain patient-friendly English (Accessible Information Standard), drafting clear SMS/appointment reminders, summarizing local clinic SOPs via RAG, and formatting e-RS referral follow-up inquiries without sending data to the cloud.
 ---
 
 ## 🔒 Privacy & Data Security
