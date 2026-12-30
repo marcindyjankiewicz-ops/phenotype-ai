@@ -1,6 +1,6 @@
 # Fenotyp v5.0.1 (Phenotype AI)
 **A Lightweight, Local-First AI Research & Clinical Workflow Assistant for Clinicians, Administrative Staff, and Medical Researchers.**
-* **License:** Proprietary — All Rights Reserved (Evaluation Access Only)
+* **License:** PolyForm Noncommercial License 1.0.0 (Open for Research & Non-Commercial Use)
 * **Status:** Pre-Release Research Prototype (`v5.0.1`)
 * **Privacy Architecture:** 100% Local-First (Zero External Data Leakage)
 
@@ -31,7 +31,7 @@ The shared Python core (`ui_app.py`, `ai_clients.py`, `documents.py`, `integrati
 * **Local Vision Analysis:** Evaluates observational or research imagery locally using Ollama multimodal models (`MiniCPM-V` / `Moondream`) without uploading files to external servers.
 * **Privacy-Respecting Web Search:** Integrates live web queries via **DuckDuckGo (`ddgs`)** without tracking or mandatory API keys.
 
-### 2. Administrative & Clinic Ops Mode (`start_adimin.py`)
+### 2. Administrative & Clinic Ops Mode (`start_admin.py`)
 * **Dedicated Regulatory Banner:** Displays a persistent, high-visibility non-clinical administrative safeguard banner.
 * **Google Calendar iCal (`.ics`) Integration:** Lightweight read-only integration allowing clinic rooms or clinicians to check schedules and administrative milestones without complex cloud OAuth setups.
 * **In-App Settings (`⚙️` / BYOK):** Every user can configure their own display title (e.g. *Dr Smith*, *Miss Anna*), personal Google Calendar `.ics` link, and optional Bring-Your-Own-Key (BYOK) cloud API endpoint directly through the graphical Settings dialog (`settings.json` stays local).
@@ -67,7 +67,8 @@ python start_admin.py
 ---
 
 ## 🤝 Academic & Clinical Evaluation
-*Fenotyp* is a proprietary, non-commercial research prototype created to bridge longitudinal patient histories with local AI synthesis and streamline healthcare administrative workflows. Access for testing and evaluation is granted by invitation to qualified clinicians, clinical researchers, NHS operational leads, and Patient and Public Involvement (PPI) teams.
-
+*Fenotyp* is a non-commercial research prototype created to bridge longitudinal patient histories with local AI synthesis and streamline healthcare administrative workflows. It is freely available for testing, evaluation, and academic research by clinicians, clinical researchers, NHS operational leads, and Patient and Public Involvement (PPI) teams under non-commercial terms.
+* **Author:** Marcin Dyjankiewicz — Independent Researcher & PPI Contributor (Bournemouth, United Kingdom)
+* **License:** Released under the [PolyForm Noncommercial License 1.0.0](LICENSE) — free for academic, clinical research, and personal non-commercial use. Commercial use requires prior written permission from the author.
 * **Author:** Marcin Dyjankiewicz — Independent Researcher & PPI Contributor (Bournemouth, United Kingdom)
 * **Copyright:** © 2026 Marcin Dyjankiewicz. All Rights Reserved. See [LICENSE](LICENSE) for evaluation terms.
