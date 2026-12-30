@@ -1,3 +1,4 @@
+
 # Fenotyp v5.0.1 (Phenotype AI)
 **A Lightweight, Local-First AI Research & Clinical Workflow Assistant for Clinicians, Administrative Staff, and Medical Researchers.**
 * **License:** PolyForm Noncommercial License 1.0.0 (Open for Research & Non-Commercial Use)
@@ -24,7 +25,7 @@ In modern clinical practice and academic research, complex patient histories oft
 ---
 
 ## 🏗️ Architecture & Dual-Mode Design
-The shared Python core (`ui_app.py`, `ai_clients.py`, `documents.py`, `integrations.py`) is intentionally lightweight, delegating heavy inference to local models via **Ollama** on the user's GPU/CPU to guarantee **zero external data leakage**.
+The shared Python core (`ui_app.py`, `ai_clients.py`, `documents.py`, `integrations.py`, `referral_tracker.py`) is intentionally lightweight, delegating heavy inference to local models via **Ollama** on the user's GPU/CPU to guarantee **zero external data leakage**.
 
 ### 1. Research & Discovery Mode (`start_research.py`)
 * **Local-First RAG & Knowledge Base:** Indexes local PDF, DOCX, EPUB, TXT, and Markdown files with source citations (powered by local LLMs such as **Bielik 11B** and **Llama 3** via Ollama).
@@ -35,6 +36,8 @@ The shared Python core (`ui_app.py`, `ai_clients.py`, `documents.py`, `integrati
 * **Dedicated Regulatory Banner:** Displays a persistent, high-visibility non-clinical administrative safeguard banner.
 * **Google Calendar iCal (`.ics`) Integration:** Lightweight read-only integration allowing clinic rooms or clinicians to check schedules and administrative milestones without complex cloud OAuth setups.
 * **In-App Settings (`⚙️` / BYOK):** Every user can configure their own display title (e.g. *Dr Smith*, *Miss Anna*), personal Google Calendar `.ics` link, and optional Bring-Your-Own-Key (BYOK) cloud API endpoint directly through the graphical Settings dialog (`settings.json` stays local).
+• NHS e-RS Referral & UBRN Tracker (referral_tracker.py): Tracks GP referrals, 12-digit Unique Booking Reference Numbers (UBRN), overdue escalations, and generates formal GP Surgery inquiry templates locally (referrals.json).
+• Strict Offline-Only Guardrail: External cloud APIs and web search are disabled by default in Admin mode so sensitive operational records never leave the clinic workstation.
 
 ---
 
@@ -70,5 +73,3 @@ python start_admin.py
 *Fenotyp* is a non-commercial research prototype created to bridge longitudinal patient histories with local AI synthesis and streamline healthcare administrative workflows. It is freely available for testing, evaluation, and academic research by clinicians, clinical researchers, NHS operational leads, and Patient and Public Involvement (PPI) teams under non-commercial terms.
 * **Author:** Marcin Dyjankiewicz — Independent Researcher & PPI Contributor (Bournemouth, United Kingdom)
 * **License:** Released under the [PolyForm Noncommercial License 1.0.0](LICENSE) — free for academic, clinical research, and personal non-commercial use. Commercial use requires prior written permission from the author.
-* **Author:** Marcin Dyjankiewicz — Independent Researcher & PPI Contributor (Bournemouth, United Kingdom)
-* **Copyright:** © 2026 Marcin Dyjankiewicz. All Rights Reserved. See [LICENSE](LICENSE) for evaluation terms.
