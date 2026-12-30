@@ -1,31 +1,39 @@
 import json
 import urllib.request
 import urllib.error
-from config import OLLAMA_URL, OLLAMA_MODEL_11B, SYSTEM_PROMPT
+from config import OLLAMA_URL, OLLAMA_MODEL_11B, SYSTEM_PROMPT_PL, SYSTEM_PROMPT_EN
 from settings_manager import load_user_settings
 
-
-def get_dynamic_system_prompt():
+def get_dynamic_system_prompt(base_prompt=None):
     settings = load_user_settings()
-    user_title = settings.get("user_name", "Użytkownik").strip() or "Użytkownik"
+    if not base_prompt:
+        base_prompt = SYSTEM_PROMPT_EN if settings.get("language") == "en" else SYSTEM_PROMPT_PL
+    user_title = settings.get("user_name", "User").strip() or "User"
+    if settings.get("language") == "en":
+        return (
+            f"{base_prompt}\n"
+            f"The current user is addressed as: {user_title}. "
+            f"Address them directly in British English using this title/name (e.g. {user_title})."
+        )
     return (
-        f"{SYSTEM_PROMPT}\n"
+        f"{base_prompt}\n"
         f"Aktualny rozmówca przedstawia się jako: {user_title}. "
         f"Zwracaj się do tej osoby bezpośrednio w tej formie (np. {user_title})."
     )
 
-
 def query_ollama(messages_history, model_name=OLLAMA_MODEL_11B):
-    dynamic_prompt = get_dynamic_system_prompt()
     updated_history = []
+    has_system = False
     for msg in messages_history:
         if msg.get("role") == "system":
-            updated_history.append({"role": "system", "content": dynamic_prompt})
+            updated_history.append({"role": "system", "content": get_dynamic_system_prompt(msg.get("content"))})
+            has_system = True
         else:
             updated_history.append(msg)
 
-    if not any(m.get("role") == "system" for m in updated_history):
-        updated_history.insert(0, {"role": "system", "content": dynamic_prompt})
+    if not has_system:
+        updated_history.insert(0, {"role": "system", "content": get_dynamic_system_prompt()})
+
 
     data = json.dumps({
         "model": model_name,
