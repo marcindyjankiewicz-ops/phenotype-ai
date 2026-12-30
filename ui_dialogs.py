@@ -1,4 +1,3 @@
-
 import tkinter as tk
 from tkinter import filedialog, messagebox
 from config import KNOWLEDGE_DIR
@@ -184,6 +183,41 @@ def open_add_knowledge_dialog(app):
     tk.Label(frame, text=app.tr("kb_content_lbl"), font=("Segoe UI", 9, "bold"), bg=t["bg_main"], fg=t["fg_text"]).pack(anchor="w", pady=(4, 4))
     txt_content = tk.Text(frame, wrap=tk.WORD, font=("Segoe UI", 10), bg=t["bg_input"], fg=t["fg_text"], insertbackground=t["fg_text"], relief=tk.FLAT, highlightthickness=1, highlightbackground=t["border"], padx=8, pady=8)
     txt_content.pack(fill=tk.BOTH, expand=True, pady=(0, 12))
+    is_en = (app.current_lang == "en")
+
+    def insert_clipboard():
+        try:
+            clip_text = win.clipboard_get()
+            if clip_text:
+                txt_content.insert(tk.INSERT, clip_text)
+        except Exception:
+            pass
+
+    tk.Button(
+        quick_bar,
+        text="📋 Paste from Clipboard" if is_en else "📋 Wklej ze schowka",
+        font=("Segoe UI", 8, "bold"),
+        bg=t["accent"],
+        fg="#ffffff",
+        relief=tk.FLAT,
+        cursor="hand2",
+        padx=8,
+        pady=3,
+        command=insert_clipboard
+    ).pack(side=tk.LEFT, padx=3)
+
+    ctx_menu = tk.Menu(txt_content, tearoff=0)
+    ctx_menu.add_command(label="Wytnij / Cut", command=lambda: txt_content.event_generate("<<Cut>>"))
+    ctx_menu.add_command(label="Kopiuj / Copy", command=lambda: txt_content.event_generate("<<Copy>>"))
+    ctx_menu.add_command(label="Wklej / Paste", command=lambda: txt_content.event_generate("<<Paste>>"))
+    ctx_menu.add_separator()
+    ctx_menu.add_command(label="Zaznacz wszystko / Select All", command=lambda: txt_content.tag_add("sel", "1.0", "end"))
+
+    def show_ctx_menu(event):
+        txt_content.focus_set()
+        ctx_menu.tk_popup(event.x_root, event.y_root)
+
+    txt_content.bind("<Button-3>", show_ctx_menu)
 
     def save_entry():
         ok, res = app.docs.save_to_knowledge_base(entry_title.get().strip(), txt_content.get("1.0", tk.END).strip(), source_info=entry_source.get().strip())
