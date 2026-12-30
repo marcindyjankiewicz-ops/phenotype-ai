@@ -17,21 +17,21 @@ from config import (
 )
 from ui_strings import UI_STRINGS
 from ui_dialogs import open_add_knowledge_dialog, open_export_docx_dialog, open_settings_dialog
-from settings_manager import load_user_settings
+from settings_manager import load_user_settings, save_user_settings
 from storage import SessionStorage
 from documents import DocumentManager
 from ebook_reader import EbookReaderWindow
 from tts_engine import TTSEngine
 from integrations import process_pil_image, search_web_ddg, get_calendar_events
 from ai_clients import query_ollama, query_gemini, ensure_ollama_model
-
+from referral_tracker import open_referral_tracker_dialog, get_overdue_referrals_summary
 
 class FenotypApp:
 
     def __init__(self, root, app_mode="research"):
         self.root = root
         self.app_mode = app_mode
-        self.current_lang = "pl"
+        self.current_lang = load_user_settings().get("language", "pl")
         self.deps = check_dependencies()
         self.storage = SessionStorage()
         self.docs = DocumentManager(self.deps)
@@ -39,6 +39,7 @@ class FenotypApp:
             tts_available=self.deps.get("tts", False),
             on_error_callback=lambda msg: self.root.after(0, lambda: self.set_status(self.tr("tts_err", msg=msg))),
         )
+        self.tts.set_language(self.current_lang)
         self.reader_window = None
         self.attached_image = None
         self.attached_image_name = ""
@@ -81,6 +82,10 @@ class FenotypApp:
         self.refresh_sessions_list()
         self.refresh_knowledge_ui(silent=True)
         self.start_new_session()
+        if self.app_mode == "admin":
+            overdue = get_overdue_referrals_summary(days_threshold=7)
+            if overdue:
+                self.append_chat("system", "⚠️ UWAGA NHS e-RS — Skierowania oczekujące na UBRN ponad 7 dni:\n" + "\n".join(overdue))
 
     def tr(self, key, **kwargs):
         template = UI_STRINGS[self.current_lang].get(key, key)
@@ -179,6 +184,10 @@ class FenotypApp:
         self.btn_settings.pack(side=tk.RIGHT, padx=(4, 0))
         self.btn_export = tk.Button(row2, text=self.tr("export_btn"), font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_export_docx_dialog(self))
         self.btn_export.pack(side=tk.RIGHT, padx=3)
+        if self.app_mode == "admin":
+            self.btn_referrals = tk.Button(row2, text="📋 Skierowania (e-RS)", font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_referral_tracker_dialog(self))
+            self.btn_referrals.pack(side=tk.RIGHT, padx=3)
+
         self.top_rows = [row1, row2]
         chat_frame = tk.Frame(self.main_area)
         chat_frame.pack(fill=tk.BOTH, expand=True, pady=(0, 8))
@@ -202,11 +211,16 @@ class FenotypApp:
         self.input_text = tk.Text(self.bottom_bar, height=3, wrap=tk.WORD, font=("Segoe UI", 10), padx=8, pady=6, relief=tk.FLAT, highlightthickness=1)
         self.input_text.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 8))
         self.input_text.bind("<Return>", self.on_enter_pressed)
+        self._attach_context_menu(self.input_text, allow_paste=True)
+        self._attach_context_menu(self.chat_display, allow_paste=False)
         self.btn_send = tk.Button(self.bottom_bar, text=self.tr("send"), font=("Segoe UI", 10, "bold"), relief=tk.FLAT, cursor="hand2", padx=18, pady=8, command=self.send_message)
         self.btn_send.pack(side=tk.RIGHT)
 
     def toggle_language(self):
         self.current_lang = "en" if self.current_lang == "pl" else "pl"
+        s = load_user_settings()
+        s["language"] = self.current_lang
+        save_user_settings(s)
         self.tts.set_language(self.current_lang)
         self.apply_language()
         self.append_chat("system", self.tr("lang_switched"))
@@ -222,6 +236,8 @@ class FenotypApp:
                 text="Research Assistant & RAG" if self.current_lang == "en" else "Asystent Badawczy & RAG"
             )
         self.btn_settings.configure(text="⚙️ Settings" if self.current_lang == "en" else "⚙️ Ustawienia")
+        if self.app_mode == "admin" and hasattr(self, "btn_referrals"):
+            self.btn_referrals.configure(text="📋 Referrals (e-RS)" if self.current_lang == "en" else "📋 Skierowania (e-RS)")
         self.btn_new_chat.configure(text=self.tr("new_chat"))
         self.lbl_sessions.configure(text=self.tr("sessions_lbl"))
         self.kb_box.configure(text=self.tr("kb_box"))
@@ -410,6 +426,22 @@ class FenotypApp:
             return
         self.send_message()
         return "break"
+
+    def _attach_context_menu(self, widget, allow_paste=True):
+        menu = tk.Menu(widget, tearoff=0)
+        if allow_paste:
+            menu.add_command(label="Cut / Wytnij", command=lambda: widget.event_generate("<<Cut>>"))
+        menu.add_command(label="Copy / Copy", command=lambda: widget.event_generate("<<Copy>>"))
+        if allow_paste:
+            menu.add_command(label="Paste / Wklej", command=lambda: widget.event_generate("<<Paste>>"))
+        menu.add_separator()
+        menu.add_command(label="Select All / Zaznacz wszystko", command=lambda: widget.tag_add("sel", "1.0", "end"))
+
+        def show_menu(event):
+            widget.focus_set()
+            menu.tk_popup(event.x_root, event.y_root)
+
+        widget.bind("<Button-3>", show_menu)
 
     def _clean_text(self, text):
         text = text.strip()
