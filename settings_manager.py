@@ -6,6 +6,7 @@ SETTINGS_FILE = os.path.join(config.BASE_DIR, "settings.json")
 
 DEFAULT_SETTINGS = {
     "user_name": "",
+    "language": "en",
     "calendar_owner": "",
     "calendar_ics_url": config.CALENDAR_ICS_URL,
     "api_provider": "api kod",
