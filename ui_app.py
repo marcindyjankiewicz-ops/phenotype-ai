@@ -246,6 +246,9 @@ class FenotypApp:
         self.btn_settings.configure(text="⚙️ Settings" if self.current_lang == "en" else "⚙️ Ustawienia")
         if self.app_mode == "admin" and hasattr(self, "btn_referrals"):
             self.btn_referrals.configure(text="📋 Referrals (e-RS)" if self.current_lang == "en" else "📋 Skierowania (e-RS)")
+        if self.app_mode == "admin" and hasattr(self, "btn_referrals"):
+            self.btn_referrals.configure(text="📋 Referrals (e-RS)" if self.current_lang == "en" else "📋 Skierowania (e-RS)")
+            self.btn_bridge.configure(text="🩺 SMS & Doc Bridge" if self.current_lang == "en" else "🩺 Most SMS i Dok.")
         self.btn_new_chat.configure(text=self.tr("new_chat"))
         self.lbl_sessions.configure(text=self.tr("sessions_lbl"))
         self.kb_box.configure(text=self.tr("kb_box"))
