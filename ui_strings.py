@@ -89,7 +89,7 @@ UI_STRINGS = {
         "lang_switched": "Przełączono język interfejsu i myślenia Fenotypa na: Polski (PL).",
     },
     "en": {
-        "win_title": "Fenotyp v5.0.1",
+        "win_title": "Phenotype AI v5.0",
         "subtitle": "Research Assistant & RAG for Health",
         "new_chat": "+ New session",
         "sessions_lbl": "Saved sessions:",
