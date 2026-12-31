@@ -186,9 +186,11 @@ class FenotypApp:
         self.btn_export = tk.Button(row2, text=self.tr("export_btn"), font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_export_docx_dialog(self))
         self.btn_export.pack(side=tk.RIGHT, padx=3)
         if self.app_mode == "admin":
-            self.btn_referrals = tk.Button(row2, text="📋 Skierowania (e-RS)", font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_referral_tracker_dialog(self))
+            self.chk_web.pack_forget()
+            self.rb_gemini.configure(state=tk.DISABLED)
+            self.btn_referrals = tk.Button(row2, text="📋 e-RS Referrals", font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_referral_tracker_dialog(self))
             self.btn_referrals.pack(side=tk.RIGHT, padx=3)
-            self.btn_bridge = tk.Button(row2, text="🩺 SMS & Doc Bridge", font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_clinic_bridge_dialog(self))
+            self.btn_bridge = tk.Button(row2, text="🩺 SMS & Bridge", font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_clinic_bridge_dialog(self))
             self.btn_bridge.pack(side=tk.RIGHT, padx=3)
         self.top_rows = [row1, row2]
         if self.app_mode == "admin":
