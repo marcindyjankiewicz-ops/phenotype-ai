@@ -24,7 +24,7 @@ In modern clinical practice and academic research, complex patient histories oft
 ---
 
 ## 🏗️ Architecture & Dual-Mode Design
-The shared Python core (`ui_app.py`, `ai_clients.py`, `documents.py`, `integrations.py`, `referral_tracker.py`) is intentionally lightweight, delegating heavy inference to local models via **Ollama** on the user's GPU/CPU to guarantee **zero external data leakage**.
+The shared Python core (`ui_app.py`, `ai_clients.py`, `documents.py`, `integrations.py`, `referral_tracker.py`, `clinic_bridge.py`) is intentionally lightweight, delegating heavy inference to local models via **Ollama** on the user's GPU/CPU to guarantee **zero external data leakage**.
 
 ### 1. Research & Discovery Mode (`start_research.py`)
 * **Local-First RAG & Knowledge Base:** Indexes local PDF, DOCX, EPUB, TXT, and Markdown files with source citations (powered by local LLMs such as **Bielik 11B** and **Llama 3** via Ollama).
