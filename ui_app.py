@@ -230,7 +230,10 @@ class FenotypApp:
 
     def apply_language(self):
         self.root.title(self.tr("win_title"))
-        if self.app_mode == "admin":
+                brand = "PHENOTYPE AI" if self.current_lang == "en" else "FENOTYP"
+        mode_tag = "ADMIN" if self.app_mode == "admin" else "RESEARCH"
+        self.lbl_title.configure(text=f"{brand} v5.0 {mode_tag}")
+if self.app_mode == "admin":
             self.lbl_subtitle.configure(
                 text="GP Surgery & NHS Ops" if self.current_lang == "en" else "Organizacja Przychodni & NHS Ops"
             )
