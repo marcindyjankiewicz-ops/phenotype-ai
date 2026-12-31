@@ -188,7 +188,10 @@ class FenotypApp:
         if self.app_mode == "admin":
             self.btn_referrals = tk.Button(row2, text="📋 Skierowania (e-RS)", font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_referral_tracker_dialog(self))
             self.btn_referrals.pack(side=tk.RIGHT, padx=3)
-
+            self.btn_referrals = tk.Button(row2, text="📋 Skierowania (e-RS)", font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_referral_tracker_dialog(self))
+            self.btn_referrals.pack(side=tk.RIGHT, padx=3)
+            self.btn_bridge = tk.Button(row2, text="🩺 SMS & Doc Bridge", font=("Segoe UI", 8, "bold"), relief=tk.FLAT, cursor="hand2", padx=8, pady=2, command=lambda: open_clinic_bridge_dialog(self))
+            self.btn_bridge.pack(side=tk.RIGHT, padx=3)
         self.top_rows = [row1, row2]
         if self.app_mode == "admin":
             self.rb_gemini.configure(state=tk.DISABLED)
