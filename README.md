@@ -1,9 +1,10 @@
 # Phenotype AI (Fenotyp) — v5.0.1
-[![DOI](https://zenodo.org)](https://doi.org)
 **A Lightweight, Local-First AI Research & Clinical Workflow Assistant for Clinicians, Administrative Staff, and Medical Researchers.**
 * **License:** PolyForm Noncommercial License 1.0.0 (Open for Research & Non-Commercial Use)
 * **Status:** Pre-Release Research Prototype (`v5.0.1`)
 * **Privacy Architecture:** 100% Local-First (Zero External Data Leakage)
+* **Zenodo DOI:** `10.5281/zenodo.25841139` (`marcindyjankiewicz-ops/phenotype-ai`)
+
 
 ---
 
