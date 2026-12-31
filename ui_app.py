@@ -25,6 +25,7 @@ from tts_engine import TTSEngine
 from integrations import process_pil_image, search_web_ddg, get_calendar_events
 from ai_clients import query_ollama, query_gemini, ensure_ollama_model
 from referral_tracker import open_referral_tracker_dialog, get_overdue_referrals_summary
+from clinic_bridge import open_clinic_bridge_dialog
 
 class FenotypApp:
 
